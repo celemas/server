@@ -118,10 +118,17 @@
 				element.remove();
 			}
 
-			// Idiomorph takes a whole document only as markup.
+			// Idiomorph takes a whole document only as markup. Scripts keep
+			// what they added to the head, like the styles Vite injects for
+			// imported CSS, and the attributes they set on the root element,
+			// like a theme class, which the rendered page does not carry.
 			Idiomorph.morph(document.documentElement, page.documentElement.outerHTML, {
-				head: { shouldPreserve: (element) => element.matches('script') },
-				callbacks: { beforeAttributeUpdated: (name, element) => !(edits.has(name) && edited(element)) },
+				head: { shouldPreserve: (element) => element.matches('script, style[data-vite-dev-id]') },
+				callbacks: {
+					beforeAttributeUpdated: (name, element, change) =>
+						!(edits.has(name) && edited(element))
+						&& !(change === 'remove' && element === document.documentElement),
+				},
 			});
 		} catch {
 			location.reload();

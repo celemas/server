@@ -2,7 +2,9 @@
 
 ## [Unreleased](https://codefloe.com/celema/server/compare/0.5.1...HEAD)
 
-No notable changes since the last release.
+### Fixed
+
+- A live reload morph keeps what scripts added to the page: the `<style data-vite-dev-id>` elements Vite injects into the head for imported CSS, which the morph removed so the page stayed unstyled until a reload, and attributes scripts set on `<html>`, like a theme class, which fell back to the rendered markup.
 
 ## [0.5.1](https://codefloe.com/celema/server/src/tag/0.5.1) (2026-11-06)
 

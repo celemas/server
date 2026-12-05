@@ -118,7 +118,7 @@ Both servers add the directory to `PHP_INI_SCAN_DIR` after the system's and this
 By default, the command polls the watched files and tells open pages to update when they change:
 
 - Changed stylesheets are swapped in place, including the stylesheets they import.
-- Other changes, such as code or templates, morph the page into a freshly rendered copy with [Idiomorph](https://github.com/bigskysoftware/idiomorph), which the command serves itself. The scroll position, focus, and form input the user changed are kept, and scripts do not run again. The page reloads instead when its scripts changed, inline ones included, when a form posted to it without a redirect, or when its URL no longer answers with an HTML page, for example after a redirect.
+- Other changes, such as code or templates, morph the page into a freshly rendered copy with [Idiomorph](https://github.com/bigskysoftware/idiomorph), which the command serves itself. The scroll position, focus, and form input the user changed are kept, and scripts do not run again. What scripts added stays too: the head's scripts and the styles Vite injects for imported CSS (`style[data-vite-dev-id]`), and attributes of `<html>` that the new page does not set, like a theme class. An attribute that both have takes the new page's value. The page reloads instead when its scripts changed, inline ones included, when a form posted to it without a redirect, or when its URL no longer answers with an HTML page, for example after a redirect.
 - Changed scripts reload the page.
 
 Pages that a morph would break, like pages whose scripts render markup or keep state in the DOM, opt out with a meta tag; they reload for every change other than stylesheets:
