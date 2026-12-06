@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](https://codefloe.com/celema/server/compare/0.5.1...HEAD)
+## [Unreleased](https://codefloe.com/celema/server/compare/0.5.2...HEAD)
+
+No notable changes since the last release.
+
+## [0.5.2](https://codefloe.com/celema/server/src/tag/0.5.2) (2026-12-06)
 
 ### Fixed
 
